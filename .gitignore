@@ -1,0 +1,17 @@
+# Dependencies
+node_modules/
+
+# Build output (compiled by `npm run build`)
+dist/
+
+# Logs
+*.log
+
+# Private / local files (not for publishing)
+CLAUDE.md
+.claude/
+.mcp.json
+claude_desktop_config.json
+
+# macOS
+.DS_Store

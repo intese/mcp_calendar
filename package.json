@@ -1,0 +1,25 @@
+{
+  "name": "mcp-calendar-reader",
+  "version": "1.0.0",
+  "description": "Minimal read-only MCP server for macOS Calendar.app (no write functions, no persistence).",
+  "type": "module",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc && swiftc -O -o dist/calendar_reader src/calendar_reader.swift",
+    "start": "node dist/index.js",
+    "dev": "tsc --watch"
+  },
+  "license": "UNLICENSED",
+  "private": true,
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.13.0",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.10",
+    "typescript": "^5.7.3"
+  }
+}
