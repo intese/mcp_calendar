@@ -147,4 +147,4 @@ The server reads events in two stages:
 
 ## License
 
-UNLICENSED — private project.
+Licensed under the [Apache License 2.0](LICENSE).
