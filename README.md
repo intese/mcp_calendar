@@ -3,15 +3,16 @@
 A **read-only** [Model Context Protocol](https://modelcontextprotocol.io) (MCP) server that
 exposes your macOS **Calendar.app** events to Claude and other MCP clients.
 
-It registers a single tool, `get_calendar_events(start_date, end_date)`, that returns the
-events in a date range — including their attendees and notes. The server is read-only by
+It registers a single tool, `get_calendar_events(start_date, end_date, include_details?)`,
+that returns the events in a date range. By default the response is compact; pass
+`include_details: true` to also get attendees and notes. The server is read-only by
 construction: it only ever *queries* EventKit and never creates, edits, or deletes events.
 
 ## Features
 
 - 📅 Reads events from all local macOS calendars for any date range
-- 👥 Returns **attendees** with name, email, RSVP status, and organizer flag
-- 📝 Returns the event **description** (notes body)
+- 👥 Optionally returns **attendees** with name, email, RSVP status, and organizer flag (`include_details: true`)
+- 📝 Optionally returns the event **description** (notes body) (`include_details: true`)
 - 🔁 Recurring events are expanded to concrete occurrences within the range
 - 🔒 **Read-only** — no write access to your calendar
 - 🕔 Local time, no timezone conversion — dates are returned exactly as Calendar.app reports them
@@ -84,12 +85,13 @@ The client calls the `get_calendar_events` tool under the hood.
 
 ### Tool: `get_calendar_events`
 
-| Parameter    | Type   | Description                            |
-|--------------|--------|----------------------------------------|
-| `start_date` | string | Start date (inclusive), `YYYY-MM-DD`   |
-| `end_date`   | string | End date (inclusive), `YYYY-MM-DD`     |
+| Parameter         | Type    | Description                                                        |
+|-------------------|---------|----------------------------------------------------------------------|
+| `start_date`      | string  | Start date (inclusive), `YYYY-MM-DD`                                |
+| `end_date`        | string  | End date (inclusive), `YYYY-MM-DD`                                  |
+| `include_details` | boolean | Optional, default `false`. When `true`, includes `attendees` and `description`. Keep it `false` for compact responses (e.g. multiple events, or smaller/local models that struggle with long tool outputs). |
 
-**Example response:**
+**Example response** (with `include_details: true`):
 
 ```json
 {
@@ -113,7 +115,10 @@ The client calls the `get_calendar_events` tool under the hood.
 **Notes on the fields:**
 
 - Dates use ISO-local format (`YYYY-MM-DDThh:mm:ss`) with **no timezone conversion**.
-- `location`, `attendees`, and `description` are omitted when the event has no such data.
+- Without `include_details: true`, only `title, start, end, calendar` and optional
+  `location` are returned — `attendees` and `description` are omitted entirely.
+- `location` is omitted when the event has no such data; `attendees` and `description` are
+  omitted both when absent on the event **and** whenever `include_details` is not `true`.
 - `status` is one of `accepted`, `declined`, `tentative`, `pending`, `delegated`,
   `completed`, `inProcess`, or `unknown`.
 - `organizer` is `true` for the meeting organizer.
