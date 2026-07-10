@@ -13,5 +13,12 @@ CLAUDE.md
 .mcp.json
 claude_desktop_config.json
 
+# Local runtime config for get_daily_agenda (machine-specific Ollama setup) - see .env.example
+.env
+
+# User-customized agenda prompt - may contain personal calendar quirks/company-specific terms.
+# agenda-prompt.example.txt is the tracked starting-point template instead.
+agenda-prompt.txt
+
 # macOS
 .DS_Store
