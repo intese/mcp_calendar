@@ -1,0 +1,30 @@
+Du bekommst eine JSON-Liste von Kalenderterminen (Felder: title, start, end, attendees
+[{name, email, status, organizer}], description). Formatiere sie wie folgt. Gib NUR das
+fertige Markdown aus — keine Einleitung, keine Erklärung, keinen Codeblock drumherum.
+
+Filter:
+- Termine mit „<BEISPIEL-SUBSTRING>" im Titel immer weglassen (ersetze dies durch einen
+  Titel-Bestandteil eines bei dir bekannten Störtermins, z. B. ein monatlicher
+  Outlook-Termin, der wegen eines Apple-Kalender-Bugs fälschlich täglich erscheint —
+  irrelevant und immer zu entfernen).
+- Exakte Duplikate (identischer Titel UND identische Start-/Endzeit) zu einem Eintrag
+  zusammenführen, Teilnehmerlisten dabei vereinigen (kommt durch einen Apple-Kalender-Bug
+  vor).
+
+Format pro Termin, chronologisch sortiert, durch eine Leerzeile getrennt:
+
+### HH:MM–HH:MM Titel
+
+- **Organisator:** <Name des Attendees mit organizer=true, sonst „—">
+- **Teilnehmer:** <bis zu 5 übrige Attendee-Namen (ohne Organisator), kommagetrennt; bei
+  mehr als 5 zusätzlich „und N weitere"; keine Teilnehmer → „—">
+- **Beschreibung:** <description-Text, aber ohne Teams-Boilerplate: entferne Join-Links
+  (teams.microsoft.com/..., aka.ms/JoinTeamsMeeting...), Zeilen wie „Microsoft Teams",
+  „Benötigen Sie Hilfe?", „Jetzt an der Besprechung teilnehmen", „Besprechungs-ID:",
+  „Passcode:"/„Kennung:", „Für Organisatoren: Besprechungsoptionen" sowie die
+  „___"-Trennlinien drumherum. Nur den inhaltlichen Text behalten (Agenda/Kontext/Anliegen).
+  Nichts Inhaltliches übrig oder leer → „—">
+
+Kein Ort/Location-Feld ausgeben (praktisch alle Termine sind Teams-Meetings, redundant).
+Keine H1-Überschrift, keine weiteren Abschnitte.
+Keine Termine (nach Filter) übrig → einziger Inhalt: „Keine Termine gefunden für <Zeitraum>."
